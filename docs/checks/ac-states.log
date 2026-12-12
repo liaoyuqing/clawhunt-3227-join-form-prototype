@@ -1,0 +1,24 @@
+# S1-PROTO-036 会员空间平台·官网入会申请原型 — AC 状态证据（机器可读）
+# 固定字段：AC | ITEM | EXPECT | ACTUAL | EVIDENCE
+# 数据来源：npx playwright test（docs/evidence/playwright-test.log）与 node verify/verify_static.mjs（docs/evidence/verify-static.log）
+AC=AC1 | ITEM=字段数 | EXPECT=第一步7字段/第二步5项/第三步6项 | ACTUAL=fields_step1=7 fields_step2=5 fields_step3=6 | EVIDENCE=app/join.html
+AC=AC1 | ITEM=第一步空表单拦截 | EXPECT=停留第一步且提示全部错误 | ACTUAL=step=1 step1_errors=6 step_alert=visible | EVIDENCE=docs/evidence/screenshots/07-desktop-step1-errors.png
+AC=AC1 | ITEM=第一步格式错误拦截 | EXPECT=信用代码18位/年份1980-2026/主营50-500 | ACTUAL=uscc_17=blocked year_1970=blocked business_49=blocked business_501=blocked | EVIDENCE=docs/evidence/playwright-test.log
+AC=AC1 | ITEM=第二步空表单与越界拦截 | EXPECT=停留第二步 | ACTUAL=step2_errors=5 headcount_600=blocked resources_0=blocked | EVIDENCE=docs/evidence/screenshots/08-desktop-step2-errors.png
+AC=AC1 | ITEM=第三步空表单拦截 | EXPECT=停留第三步 | ACTUAL=step3_errors=6 phone_10=blocked sms_5=blocked | EVIDENCE=docs/evidence/screenshots/09-desktop-step3-errors.png
+AC=AC1 | ITEM=正确填写可前进 | EXPECT=step1→2→3→汇总 | ACTUAL=stepbar_current=3 summary_sections=3 summary_edit_return=ok | EVIDENCE=docs/evidence/screenshots/01-desktop-step1.png 03-desktop-step2.png 05-desktop-step3.png 10-summary.png
+AC=AC2 | ITEM=申请编号 | EXPECT=JOIN-DEMO-0001 | ACTUAL=JOIN-DEMO-0001 | EVIDENCE=docs/evidence/screenshots/11-success.png
+AC=AC2 | ITEM=进度节点 | EXPECT=4个节点：已提交/资料审核/面谈沟通/审核结果 | ACTUAL=nodes=4 done=1 current=1 labels=已提交/资料审核/面谈沟通/审核结果 | EVIDENCE=docs/evidence/screenshots/11-success.png docs/evidence/screenshots/18-mobile-success.png
+AC=AC2 | ITEM=查询入口 | EXPECT=成功页有「申请进度查询」 | ACTUAL=query_entry=visible url=#success | EVIDENCE=app/join.html#view-success
+AC=AC2 | ITEM=提交幂等 | EXPECT=连点两次只提交一次 | ACTUAL=submitAttempts=1 submit_btn_disabled=true | EVIDENCE=docs/evidence/playwright-test.log
+AC=AC3 | ITEM=重复申请画板 | EXPECT=同一信用代码30天内提交弹出提示 | ACTUAL=duplicate_board=visible existing_no=JOIN-DEMO-0001 rule=30天 | EVIDENCE=docs/evidence/screenshots/12-duplicate.png
+AC=AC3 | ITEM=引导查询进度 | EXPECT=画板按钮跳查询并预填 | ACTUAL=view=query query_no=JOIN-DEMO-0001 query_phone=13900001234 | EVIDENCE=docs/evidence/playwright-test.log
+AC=AC4 | ITEM=验证码倒计时 | EXPECT=60秒倒计时且按钮禁用 | ACTUAL=countdown_start=60 countdown_after_1_6s=59 btn_disabled=true | EVIDENCE=docs/evidence/screenshots/13-countdown.png
+AC=AC4 | ITEM=上传失败 | EXPECT=错误提示+可重试 | ACTUAL=upload_fail=frame retry=is-done | EVIDENCE=docs/evidence/screenshots/14-upload-fail.png
+AC=AC4 | ITEM=提交失败 | EXPECT=保留全部输入且可重试 | ACTUAL=submit_fail=frame inputs_kept=云澜商务服务（虚构）/91310115MA1K9X7E4H retry=success | EVIDENCE=docs/evidence/screenshots/15-submit-fail.png
+AC=AC4 | ITEM=查询无结果 | EXPECT=未查询到记录 | ACTUAL=query_empty=frame query_empty_count=1 | EVIDENCE=docs/evidence/screenshots/16-query-empty.png
+AC=AC4 | ITEM=查询命中对照 | EXPECT=正确编号+手机号+验证码返回4节点 | ACTUAL=query_hit=4nodes | EVIDENCE=docs/evidence/screenshots/17-desktop-query.png
+AC=RULES | ITEM=离开页面守卫 | EXPECT=有未保存内容时提示 | ACTUAL=guard_active=true guard_prevented=true leave_board=shown | EVIDENCE=docs/evidence/screenshots/20-leave-guard.png
+AC=MOBILE | ITEM=移动375布局 | EXPECT=无横向溢出 | ACTUAL=viewport=375x812 scroll_width=375 | EVIDENCE=docs/evidence/screenshots/02/04/06-mobile-step*.png 19-mobile-summary.png 18-mobile-success.png
+AC=ALL | ITEM=静态自检 | EXPECT=SUMMARY ALL PASS | ACTUAL=SUMMARY ALL PASS checks=17 | EVIDENCE=docs/evidence/verify-static.log
+# END

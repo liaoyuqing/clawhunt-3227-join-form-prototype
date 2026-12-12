@@ -1,0 +1,17 @@
+{
+  "name": "clawhunt-3227-join-form-prototype",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "S1-PROTO-036 会员空间平台·官网入会申请可点击原型（三步表单、资料上传、进度查询；纯静态、虚构数据）",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "verify": "node verify/verify_static.mjs",
+    "evidence": "node scripts/hash-screenshots.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

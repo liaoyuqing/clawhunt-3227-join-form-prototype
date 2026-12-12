@@ -1,0 +1,30 @@
+
+Running 6 tests using 1 worker
+
+node.exe : (node:39836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npx-cli.js ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:39836) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+[AC1] PASS fields_step1=7 fields_step2=5 fields_step3=6 blocked_step1=true blocked_step2=yes blocked_step3=yes step1_errors=6 step2_errors=5 step3_errors=6 summary_edit_return=ok
+[AC1] DESKTOP stepbar_current=3 summary_sections=3 screenshot=07-desktop-step1-errors.png
+  ok 1 tests\e2e\join.spec.ts:88:1 › AC1 三步表单字段与本单一致，任一步校验未通过无法进入下一步 (9.1s)
+[MOBILE] PASS viewport=375x812 scroll_width=375 shots=02/04/06/18/19
+  ok 2 tests\e2e\join.spec.ts:193:1 › MOBILE 移动 375 双端布局画板 (2.9s)
+[AC2] PASS application_no=JOIN-DEMO-0001 nodes=4 labels=已提交/资料审核/面谈沟通/审核结果 done=1 current=1 query_entry=visible
+[AC2] success_url_hash=#success screenshot=11-success.png
+  ok 3 tests\e2e\join.spec.ts:217:1 › AC2 成功页显示申请编号与 4 个进度节点 (4.8s)
+[AC3] PASS duplicate_board=visible existing_no=JOIN-DEMO-0001 rule=30天 query_prefill=OK screenshot=12-duplicate.png
+  ok 4 tests\e2e\join.spec.ts:253:1 › AC3 重复申请提示画板并引导查询进度 (4.8s)
+[AC4] PASS countdown_start=60 countdown_after_1_6s=59 upload_fail=frame upload_retry=done submit_fail=frame submit_retry=success query_empty=frame shots=4
+[AC4] screenshots=13-countdown.png 14-upload-fail.png 15-submit-fail.png 16-query-empty.png
+  ok 5 tests\e2e\join.spec.ts:277:1 › AC4 验证码倒计时 / 上传失败 / 提交失败 / 查询无结果 四态画板 (11.1s)
+[RULES] PASS uscc_18=blocked uscc_17=blocked business_49=blocked business_501=blocked phone_10=blocked sms_5=blocked sms_wrong=blocked oversize_5mb=blocked png_type=blocked guard_active=true guard_prevented=true leave_board=shown query_hit=4nodes
+[RULES] screenshots=17-desktop-query.png 20-leave-guard.png
+  ok 6 tests\e2e\join.spec.ts:337:1 › RULES 字段边界、离开提示、查询命中 (10.2s)
+
+  6 passed (49.6s)
+EXIT=0

@@ -1,0 +1,19 @@
+PASS  files.required            required=15
+PASS  screenshots.desktop       count=15 bytes=3592188
+PASS  screenshots.mobile        count=5 bytes=1034053
+PASS  layout.views              views=4
+PASS  form.fields               fields=18 labels=19
+PASS  form.steps                panels=3 stepbar=3 prev_next=ok
+PASS  summary.sections          edit_entry=3 summary_content=ok
+PASS  success.ac2               nodes=4 labels=4 query_entry=ok
+PASS  duplicate.ac3             board=duplicate-board window=30d prefill=ok
+PASS  states.ac4                countdown=60 upload_retry=ok submit_retry=ok query_empty=ok
+PASS  validation.rules          uscc=18 business=50-500 phone=11 code=6 upload=5MB privacy=ok
+PASS  validation.guard          beforeunload=ok leave_board=ok idempotent=ok
+PASS  static.no_external        files=4 external_refs=0 network_calls=0
+PASS  static.fictional_data     customer_names=0 phones=4 email=0 idcard=0
+PASS  secrets.clean             keys=0 local_paths=0
+PASS  tests.coverage            ac=4 boards=5 test_blocks=6
+PASS  docs.readme               run=3 ways test=playwright demo=ok
+
+SUMMARY ALL PASS checks=17

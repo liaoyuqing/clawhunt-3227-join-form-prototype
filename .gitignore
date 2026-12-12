@@ -1,0 +1,10 @@
+node_modules/
+test-results/
+playwright-report/
+*.tmp
+session-id.txt
+.cache/
+clean/
+# 工作区输入与 Playwright 机器报告（含本机绝对路径），不随仓库发布
+REQUIREMENT.md
+docs/evidence/e2e-report.json

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>入会申请 · 会员空间平台（虚构演示）</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#join" data-action="home">
+        <span class="brand-mark" aria-hidden="true">会</span>
+        <span class="brand-text">会员空间平台<small>官网 · 入会申请原型</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <span class="nav-item is-active">入会申请</span>
+        <a class="nav-item" href="#query" data-action="query">进度查询</a>
+        <span class="nav-badge">虚构演示</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell main">
+
+    <!-- ========== 入会申请三步表单 ========== -->
+    <section class="view" data-view="join" id="view-join" hidden>
+      <div class="page-head">
+        <p class="eyebrow">MEMBERSHIP APPLICATION</p>
+        <h1>申请加入会员空间</h1>
+        <p class="lede">填写企业与需求信息，审核团队将在 3 个工作日内与您联系。带 <span class="req">*</span> 的为必填项，全部信息仅用于原型演示。</p>
+      </div>
+
+      <ol class="steps" id="stepbar" data-testid="stepbar" aria-label="申请步骤">
+        <li class="step is-current" data-step="1" aria-current="step">
+          <span class="step-index">1</span>
+          <span class="step-body"><b>企业信息</b><small>主体与业务</small></span>
+        </li>
+        <li class="step" data-step="2">
+          <span class="step-index">2</span>
+          <span class="step-body"><b>需求信息</b><small>会员与空间</small></span>
+        </li>
+        <li class="step" data-step="3">
+          <span class="step-index">3</span>
+          <span class="step-body"><b>联系人与资料</b><small>验证与上传</small></span>
+        </li>
+      </ol>
+
+      <div class="layout">
+        <form class="card form-card" id="join-form" novalidate>
+          <div class="alert alert-error" id="step-alert" role="alert" tabindex="-1" data-testid="step-alert" hidden>
+            <strong id="step-alert-title">无法进入下一步</strong>
+            <p id="step-alert-text"></p>
+          </div>
+
+          <!-- 第一步 -->
+          <fieldset class="step-panel" data-panel="1">
+            <div class="panel-title">第一步 · 企业信息</div>
+            <div class="field field-full">
+              <label for="companyName">企业名称 <span class="req">*</span></label>
+              <input id="companyName" name="companyName" data-field="companyName" type="text" autocomplete="off" aria-describedby="companyName-hint">
+              <p class="hint" id="companyName-hint">2–60 个字符，例如「云澜商务服务（虚构）」。</p>
+              <p class="error" data-error-for="companyName" hidden></p>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="creditCode">统一社会信用代码 <span class="req">*</span></label>
+                <input id="creditCode" name="creditCode" data-field="creditCode" type="text" maxlength="18" autocomplete="off" spellcheck="false">
+                <p class="hint">18 位数字或大写字母，不含 I、O、S、V、Z。</p>
+                <p class="error" data-error-for="creditCode" hidden></p>
+              </div>
+              <div class="field">
+                <label for="foundedYear">成立年份 <span class="req">*</span></label>
+                <input id="foundedYear" name="foundedYear" data-field="foundedYear" type="number" min="1980" max="2026" step="1" inputmode="numeric">
+                <p class="hint">四位年份，1980–2026。</p>
+                <p class="error" data-error-for="foundedYear" hidden></p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="industry">所属行业 <span class="req">*</span></label>
+                <select id="industry" name="industry" data-field="industry">
+                  <option value="">请选择行业</option>
+                  <option>企业服务</option><option>数字经济</option><option>先进制造</option><option>生命健康</option>
+                  <option>文化创意</option><option>现代物流</option><option>新能源</option><option>其他</option>
+                </select>
+                <p class="error" data-error-for="industry" hidden></p>
+              </div>
+              <div class="field">
+                <label for="staffScale">人员规模 <span class="req">*</span></label>
+                <select id="staffScale" name="staffScale" data-field="staffScale">
+                  <option value="">请选择规模</option>
+                  <option>1–10 人</option><option>11–50 人</option><option>51–200 人</option>
+                  <option>201–500 人</option><option>500 人以上</option>
+                </select>
+                <p class="error" data-error-for="staffScale" hidden></p>
+              </div>
+            </div>
+            <div class="field field-full">
+              <label for="business">主营业务 <span class="req">*</span></label>
+              <textarea id="business" name="business" data-field="business" rows="4" maxlength="520" aria-describedby="business-hint"></textarea>
+              <div class="field-meta"><span class="hint" id="business-hint">50–500 个字符，简要说明主营业务与服务对象。</span><span class="counter" id="business-count">0 / 500</span></div>
+              <p class="error" data-error-for="business" hidden></p>
+            </div>
+            <div class="field field-full">
+              <label for="website">官网或公众号链接 <span class="optional">选填</span></label>
+              <input id="website" name="website" data-field="website" type="text" autocomplete="off">
+              <p class="hint">可填以 http(s) 开头的官网链接，或 2–40 字的公众号名称。</p>
+              <p class="error" data-error-for="website" hidden></p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="next-1" data-testid="next-1">下一步：填写需求</button>
+            </div>
+          </fieldset>
+
+          <!-- 第二步 -->
+          <fieldset class="step-panel" data-panel="2" hidden>
+            <div class="panel-title">第二步 · 需求信息</div>
+            <fieldset class="field field-full radio-field" data-field="memberType">
+              <legend>意向会员类型 <span class="req">*</span></legend>
+              <div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="memberType" value="基础"><span><b>基础会员</b><small>空间使用 + 基础会员活动</small></span></label>
+                <label class="radio-card"><input type="radio" name="memberType" value="成长"><span><b>成长会员</b><small>空间使用 + 资源对接 + 活动</small></span></label>
+                <label class="radio-card"><input type="radio" name="memberType" value="核心"><span><b>核心会员</b><small>专属顾问 + 优先资源对接</small></span></label>
+              </div>
+              <p class="error" data-error-for="memberType" hidden></p>
+            </fieldset>
+            <div class="grid-2">
+              <div class="field">
+                <label for="spaceType">意向空间类型 <span class="req">*</span></label>
+                <select id="spaceType" name="spaceType" data-field="spaceType">
+                  <option value="">请选择空间类型</option>
+                  <option>开放工位</option><option>独立办公室</option><option>整层定制</option><option>仅线上会员</option>
+                </select>
+                <p class="error" data-error-for="spaceType" hidden></p>
+              </div>
+              <div class="field">
+                <label for="headcount">意向人数 <span class="req">*</span></label>
+                <input id="headcount" name="headcount" data-field="headcount" type="number" min="1" max="500" step="1" inputmode="numeric">
+                <p class="hint">1–500 人。</p>
+                <p class="error" data-error-for="headcount" hidden></p>
+              </div>
+            </div>
+            <div class="field field-full">
+              <label for="moveInMonth">预计入驻时间 <span class="req">*</span></label>
+              <input id="moveInMonth" name="moveInMonth" data-field="moveInMonth" type="month" min="2026-12" max="2028-12">
+              <p class="hint">可选 2026-12 至 2028-12。</p>
+              <p class="error" data-error-for="moveInMonth" hidden></p>
+            </div>
+            <fieldset class="field field-full check-field" data-field="resources">
+              <legend>希望获得的资源（多选，至少一项） <span class="req">*</span></legend>
+              <div class="check-grid">
+                <label class="check"><input type="checkbox" name="resources" value="融资对接">融资对接</label>
+                <label class="check"><input type="checkbox" name="resources" value="客户渠道">客户渠道</label>
+                <label class="check"><input type="checkbox" name="resources" value="人才招聘">人才招聘</label>
+                <label class="check"><input type="checkbox" name="resources" value="政策申报">政策申报</label>
+                <label class="check"><input type="checkbox" name="resources" value="行业交流">行业交流</label>
+              </div>
+              <p class="error" data-error-for="resources" hidden></p>
+            </fieldset>
+            <div class="actions">
+              <button type="button" class="btn btn-ghost" id="prev-2" data-testid="prev-2">上一步</button>
+              <button type="button" class="btn btn-primary" id="next-2" data-testid="next-2">下一步：联系人与资料</button>
+            </div>
+          </fieldset>
+
+          <!-- 第三步 -->
+          <fieldset class="step-panel" data-panel="3" hidden>
+            <div class="panel-title">第三步 · 联系人与资料</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="contactName">联系人姓名 <span class="req">*</span></label>
+                <input id="contactName" name="contactName" data-field="contactName" type="text" autocomplete="off">
+                <p class="error" data-error-for="contactName" hidden></p>
+              </div>
+              <div class="field">
+                <label for="contactTitle">职务 <span class="req">*</span></label>
+                <input id="contactTitle" name="contactTitle" data-field="contactTitle" type="text" autocomplete="off">
+                <p class="error" data-error-for="contactTitle" hidden></p>
+              </div>
+            </div>
+            <div class="field field-full">
+              <label for="phone">手机号 <span class="req">*</span></label>
+              <input id="phone" name="phone" data-field="phone" type="tel" maxlength="11" inputmode="numeric" autocomplete="tel">
+              <p class="hint">11 位手机号，仅用于原型演示，不会真实发送短信。</p>
+              <p class="error" data-error-for="phone" hidden></p>
+            </div>
+            <div class="field field-full">
+              <label for="smsCode">短信验证码 <span class="req">*</span></label>
+              <div class="input-row">
+                <input id="smsCode" name="smsCode" data-field="smsCode" type="text" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+                <button type="button" class="btn btn-outline" id="send-code" data-testid="countdown-send">获取验证码</button>
+              </div>
+              <p class="hint" id="code-hint">演示验证码为 246810（虚构），发送后 60 秒内可重发。</p>
+              <p class="error" data-error-for="smsCode" hidden></p>
+            </div>
+            <div class="field field-full">
+              <label for="license">营业执照扫描件 <span class="req">*</span></label>
+              <input id="license" name="license" data-field="license" class="upload-input" type="file" accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf" aria-describedby="license-hint">
+              <div class="upload-box">
+                <label class="upload-trigger" for="license">选择文件</label>
+                <span class="upload-note" id="license-hint">支持 JPG 或 PDF，单个文件不超过 5MB。</span>
+              </div>
+              <div class="upload-state" id="upload-state" data-testid="upload-state" hidden></div>
+              <p class="error" data-error-for="license" hidden></p>
+            </div>
+            <div class="field field-full privacy-field">
+              <label class="check privacy-check">
+                <input type="checkbox" id="privacy" name="privacy" data-field="privacy">
+                <span>我已阅读并同意 <a href="#privacy" id="privacy-link">《入会申请隐私协议（演示）》</a>，同意以上虚构信息仅用于本原型演示。</span>
+              </label>
+              <p class="error" data-error-for="privacy" hidden></p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-ghost" id="prev-3" data-testid="prev-3">上一步</button>
+              <button type="button" class="btn btn-primary" id="next-3" data-testid="next-3">下一步：确认信息</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="card help-card" aria-label="申请说明">
+          <h2>申请说明</h2>
+          <ul class="help-list">
+            <li><b>三步填写</b><span>企业信息 → 需求信息 → 联系人与资料，每步校验通过后才能继续。</span></li>
+            <li><b>资料上传</b><span>营业执照支持 JPG 或 PDF，单个文件不超过 5MB。</span></li>
+            <li><b>短信验证</b><span>演示环境不会真实发送短信，验证码固定为 246810。</span></li>
+            <li><b>重复申请</b><span>同一统一社会信用代码 30 天内只能申请一次，可查询已有申请进度。</span></li>
+          </ul>
+          <div class="help-foot">
+            <span class="dot" aria-hidden="true"></span>
+            <span>本页为静态原型，全部数据虚构，刷新后重置。</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 汇总确认页 ========== -->
+    <section class="view" data-view="summary" id="view-summary" hidden>
+      <div class="page-head">
+        <p class="eyebrow">CONFIRM &amp; SUBMIT</p>
+        <h1>确认申请信息</h1>
+        <p class="lede">请核对以下信息，提交前可返回任意一步修改。提交后不可在线修改，如需变更请联系审核团队。</p>
+      </div>
+      <div class="alert alert-error" id="submit-alert" role="alert" data-testid="submit-alert" hidden>
+        <strong>提交失败</strong>
+        <p id="submit-alert-text"></p>
+        <button type="button" class="btn btn-outline btn-sm" id="submit-retry" data-testid="submit-retry">重新提交</button>
+      </div>
+      <div class="card summary-card">
+        <div id="summary-content" data-testid="summary-content"></div>
+        <div class="summary-consent">
+          <p>提交即表示你确认以上信息真实有效（演示数据除外），并同意审核团队按隐私协议处理这些信息。</p>
+        </div>
+        <div class="actions actions-spread">
+          <button type="button" class="btn btn-ghost" id="summary-back" data-testid="summary-back">上一步：联系人与资料</button>
+          <button type="button" class="btn btn-primary" id="submit-btn" data-testid="submit-btn">确认提交</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 成功页 ========== -->
+    <section class="view" data-view="success" id="view-success" hidden>
+      <div class="card success-card">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <p class="eyebrow">SUBMITTED</p>
+        <h1>申请已提交</h1>
+        <p class="lede">我们已收到你的入会申请，审核团队将在 3 个工作日内通过手机号与你联系。</p>
+        <div class="appno-box">
+          <span class="appno-label">申请编号</span>
+          <strong class="appno" id="application-no" data-testid="application-no">JOIN-DEMO-0001</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="copy-appno">复制编号</button>
+        </div>
+        <p class="appno-meta">提交时间 <span id="success-time">2026-12-12 10:00</span> · 联系手机 <span id="success-phone">139****1234</span></p>
+      </div>
+
+      <div class="card progress-card">
+        <div class="card-head">
+          <div>
+            <h2>申请进度</h2>
+            <p class="muted">共 4 个节点，当前处于「资料审核」。</p>
+          </div>
+          <span class="pill pill-current" id="current-node-pill">进行中 · 资料审核</span>
+        </div>
+        <ol class="progress" id="success-progress" data-testid="progress-nodes">
+          <li class="progress-node is-done" data-node="1">
+            <span class="node-dot" aria-hidden="true">1</span>
+            <div class="node-body"><b>已提交</b><small>2026-12-12 10:00</small></div>
+            <span class="node-state">已完成</span>
+          </li>
+          <li class="progress-node is-current" data-node="2" aria-current="step">
+            <span class="node-dot" aria-hidden="true">2</span>
+            <div class="node-body"><b>资料审核</b><small>预计 1–2 个工作日</small></div>
+            <span class="node-state">进行中</span>
+          </li>
+          <li class="progress-node" data-node="3">
+            <span class="node-dot" aria-hidden="true">3</span>
+            <div class="node-body"><b>面谈沟通</b><small>审核通过后安排</small></div>
+            <span class="node-state">待开始</span>
+          </li>
+          <li class="progress-node" data-node="4">
+            <span class="node-dot" aria-hidden="true">4</span>
+            <div class="node-body"><b>审核结果</b><small>面谈后 3 个工作日</small></div>
+            <span class="node-state">待开始</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="success-actions">
+        <button type="button" class="btn btn-primary" id="success-query" data-testid="query-entry" data-action="query">申请进度查询</button>
+        <button type="button" class="btn btn-ghost" id="restart" data-testid="restart">再填一份（演示）</button>
+      </div>
+    </section>
+
+    <!-- ========== 进度查询页 ========== -->
+    <section class="view" data-view="query" id="view-query" hidden>
+      <div class="page-head">
+        <p class="eyebrow">APPLICATION TRACKING</p>
+        <h1>申请进度查询</h1>
+        <p class="lede">输入申请编号、申请时填写的手机号与短信验证码，查询 4 个进度节点。</p>
+      </div>
+      <div class="layout">
+        <form class="card form-card" id="query-form" novalidate>
+          <div class="field field-full">
+            <label for="query-no">申请编号 <span class="req">*</span></label>
+            <input id="query-no" name="queryNo" data-field="queryNo" type="text" autocomplete="off" spellcheck="false">
+            <p class="hint">形如 JOIN-DEMO-0001。</p>
+            <p class="error" data-error-for="queryNo" hidden></p>
+          </div>
+          <div class="field field-full">
+            <label for="query-phone">手机号 <span class="req">*</span></label>
+            <input id="query-phone" name="queryPhone" data-field="queryPhone" type="tel" maxlength="11" inputmode="numeric">
+            <p class="hint">申请时填写的手机号。</p>
+            <p class="error" data-error-for="queryPhone" hidden></p>
+          </div>
+          <div class="field field-full">
+            <label for="query-code">短信验证码 <span class="req">*</span></label>
+            <div class="input-row">
+              <input id="query-code" name="queryCode" data-field="queryCode" type="text" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+              <button type="button" class="btn btn-outline" id="query-send" data-testid="query-send">获取验证码</button>
+            </div>
+            <p class="hint" id="query-code-hint">演示验证码为 246810（虚构）。</p>
+            <p class="error" data-error-for="queryCode" hidden></p>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary btn-block" data-testid="query-submit">查询进度</button>
+          </div>
+        </form>
+        <aside class="card help-card" aria-label="查询说明">
+          <h2>查询说明</h2>
+          <ul class="help-list">
+            <li><b>演示编号</b><span>JOIN-DEMO-0001，手机号 13900001234，验证码 246810。</span></li>
+            <li><b>4 个节点</b><span>已提交 → 资料审核 → 面谈沟通 → 审核结果。</span></li>
+            <li><b>查询不到</b><span>请核对申请编号与手机号是否与申请时一致。</span></li>
+          </ul>
+          <div class="help-foot"><span class="dot" aria-hidden="true"></span><span>查询仅演示流程，不访问任何真实系统。</span></div>
+        </aside>
+      </div>
+
+      <div class="card empty-card" id="query-empty" data-testid="query-empty" hidden>
+        <div class="empty-icon" aria-hidden="true">?</div>
+        <h2>未查询到匹配的申请记录</h2>
+        <p>请核对申请编号与手机号是否为申请时填写的信息，或稍后重试。新提交的申请约 10 分钟后可查询。</p>
+        <button type="button" class="btn btn-outline" id="query-again" data-testid="query-again">重新查询</button>
+      </div>
+
+      <div class="card progress-card" id="query-result" data-testid="query-result" hidden>
+        <div class="card-head">
+          <div>
+            <h2>申请进度</h2>
+            <p class="muted">申请编号 <b id="result-no">JOIN-DEMO-0001</b> · 提交时间 <span id="result-time">2026-12-10 14:20</span></p>
+          </div>
+          <span class="pill pill-current">进行中 · 资料审核</span>
+        </div>
+        <ol class="progress" id="query-progress" aria-label="申请进度节点">
+          <li class="progress-node is-done" data-node="1"><span class="node-dot" aria-hidden="true">1</span><div class="node-body"><b>已提交</b><small>申请已进入受理队列</small></div><span class="node-state">已完成</span></li>
+          <li class="progress-node is-current" data-node="2" aria-current="step"><span class="node-dot" aria-hidden="true">2</span><div class="node-body"><b>资料审核</b><small>正在核验企业与联系人资料</small></div><span class="node-state">进行中</span></li>
+          <li class="progress-node" data-node="3"><span class="node-dot" aria-hidden="true">3</span><div class="node-body"><b>面谈沟通</b><small>审核通过后安排面谈</small></div><span class="node-state">待开始</span></li>
+          <li class="progress-node" data-node="4"><span class="node-dot" aria-hidden="true">4</span><div class="node-body"><b>审核结果</b><small>面谈后 3 个工作日反馈</small></div><span class="node-state">待开始</span></li>
+        </ol>
+        <div class="actions"><button type="button" class="btn btn-ghost" id="query-back" data-testid="query-back">返回进度查询</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>会员空间平台 · 官网入会申请原型（S1-PROTO-036）</p>
+      <p class="muted">静态原型 · 全部企业、联系人与申请数据均为虚构，仅用于交互演示。</p>
+    </div>
+  </footer>
+
+  <!-- 弹窗（重复申请 / 离开提示 / 隐私协议） -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <noscript><p class="shell">本原型需要启用 JavaScript 才能体验三步表单与状态切换。</p></noscript>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

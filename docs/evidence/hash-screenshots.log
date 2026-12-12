@@ -1,0 +1,23 @@
+01-desktop-step1.png             226307 B  2160x1866   ea7ae5a0c2e526a8
+02-mobile-step1.png              223196 B  563x2730    e76524ce9a047b73
+03-desktop-step2.png             227828 B  2160x1800   bb942860ef11f5bf
+04-mobile-step2.png              233586 B  563x2643    63d7f33b5e3ca758
+05-desktop-step3.png             232392 B  2160x1800   194e9fb0899796f6
+06-mobile-step3.png              218730 B  563x2582    0f7b13a373b7cc58
+07-desktop-step1-errors.png      232261 B  2160x2199   8177396b14506f18
+08-desktop-step2-errors.png      249531 B  2160x1935   7950c626c205f80a
+09-desktop-step3-errors.png      251913 B  2160x1997   0eaa2866cf10a709
+10-summary.png                   243932 B  2160x1881   b91f584987850400
+11-success.png                   174513 B  2160x1800   5ef009991358ee71
+12-duplicate.png                 335498 B  2160x1881   377ec03c56b277f5
+13-countdown.png                 220007 B  2160x1800   0992c4b473cce144
+14-upload-fail.png               235483 B  2160x1800   8201ab03202bcc7c
+15-submit-fail.png               199175 B  2160x2088   95cecffec9ccd223
+16-query-empty.png               177082 B  2160x1800   0c909d019d28b38a
+17-desktop-query.png             203598 B  2160x1961   45fe2091f347318c
+18-mobile-success.png            152834 B  563x1916    96407d7f22434b2a
+19-mobile-summary.png            205707 B  563x2454    943904d27d2d4f44
+20-leave-guard.png               382668 B  2160x1808   e7aad6097d76a28e
+
+SUMMARY screenshots=20 bytes=4626241
+written docs\evidence\screenshots-sha256.txt
