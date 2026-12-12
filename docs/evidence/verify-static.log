@@ -1,6 +1,6 @@
 PASS  files.required            required=15
-PASS  screenshots.desktop       count=15 bytes=3592188
-PASS  screenshots.mobile        count=5 bytes=1034053
+PASS  screenshots.desktop       count=15 bytes=3591740
+PASS  screenshots.mobile        count=5 bytes=1023880
 PASS  layout.views              views=4
 PASS  form.fields               fields=18 labels=19
 PASS  form.steps                panels=3 stepbar=3 prev_next=ok
@@ -17,3 +17,5 @@ PASS  tests.coverage            ac=4 boards=5 test_blocks=6
 PASS  docs.readme               run=3 ways test=playwright demo=ok
 
 SUMMARY ALL PASS checks=17
+
+EXIT=0
