@@ -9,7 +9,9 @@
     "test": "playwright test",
     "test:e2e": "playwright test",
     "verify": "node verify/verify_static.mjs",
-    "evidence": "node scripts/hash-screenshots.mjs"
+    "evidence": "node scripts/hash-screenshots.mjs",
+    "record": "node scripts/record-ac1.mjs",
+    "record:ac1": "node scripts/record-ac1.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"

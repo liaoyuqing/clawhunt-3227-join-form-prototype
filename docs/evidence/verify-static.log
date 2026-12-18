@@ -1,6 +1,7 @@
 PASS  files.required            required=15
-PASS  screenshots.desktop       count=15 bytes=3591740
-PASS  screenshots.mobile        count=5 bytes=1023880
+PASS  screenshots.desktop       count=15 bytes=3583063
+PASS  screenshots.mobile        count=5 bytes=958126
+PASS  recording.ac1             video=docs/recordings/ac1-step-validation.mp4 bytes=1704842 sha256_match=yes faststart=yes log_pass=yes
 PASS  layout.views              views=4
 PASS  form.fields               fields=18 labels=19
 PASS  form.steps                panels=3 stepbar=3 prev_next=ok
@@ -16,6 +17,6 @@ PASS  secrets.clean             keys=0 local_paths=0
 PASS  tests.coverage            ac=4 boards=5 test_blocks=6
 PASS  docs.readme               run=3 ways test=playwright demo=ok
 
-SUMMARY ALL PASS checks=17
+SUMMARY ALL PASS checks=18
 
 EXIT=0

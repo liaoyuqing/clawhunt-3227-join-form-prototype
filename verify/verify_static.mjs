@@ -4,6 +4,7 @@
  * 运行：node verify/verify_static.mjs
  * 输出：逐项 PASS/FAIL + 末行 SUMMARY ALL PASS checks=N；失败时退出码 1。
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -97,6 +98,31 @@ check("screenshots.mobile", () => {
 });
 
 /* ---------------- 3. 页面结构：路由、字段、步骤 ---------------- */
+// AC1 主证据：真实操作录屏（mp4 体积 / H.264 / faststart / 断言日志 / sha256 / 脚本与 README 入口）。
+check("recording.ac1", () => {
+  const relVideo = "docs/recordings/ac1-step-validation.mp4";
+  const relLog = "docs/evidence/ac1-step-validation-recording.log";
+  must(exists(relVideo), "缺少录屏 " + relVideo);
+  must(exists(relLog), "缺少录屏断言日志 " + relLog);
+  const buf = fs.readFileSync(path.join(ROOT, relVideo));
+  must(buf.length > 200000 && buf.length <= 8 * 1024 * 1024, "录屏体积应在 200KB–8MB，实测 " + buf.length);
+  must(buf.toString("ascii", 4, 8) === "ftyp" && buf.includes(Buffer.from("avc1")) && buf.includes(Buffer.from("moov")), "录屏不是 H.264 mp4");
+  const moovAt = buf.indexOf("moov");
+  const mdatAt = buf.indexOf("mdat");
+  must(moovAt >= 0 && mdatAt >= 0 && moovAt < mdatAt, "录屏未做 faststart（moov 应在 mdat 前）");
+  const logText = fs.readFileSync(path.join(ROOT, relLog), "utf8");
+  const sha = crypto.createHash("sha256").update(buf).digest("hex");
+  must(logText.includes("SUMMARY ALL PASS checks="), "录屏断言日志未通过");
+  must(logText.includes("VIDEO file=" + relVideo), "录屏断言日志未指向 " + relVideo);
+  must(logText.includes("sha256=" + sha), "录屏 sha256 与断言日志不一致");
+  must(exists("scripts/record-ac1.mjs"), "缺少录屏脚本 scripts/record-ac1.mjs");
+  let pkg;
+  try { pkg = JSON.parse(read("package.json")); } catch (err) { must(false, "package.json 不是合法 JSON"); }
+  must(pkg.scripts && pkg.scripts["record:ac1"], "package.json 缺少 record:ac1 脚本");
+  must(readme.includes("AC1 录屏") && readme.includes("ac1-step-validation.mp4"), "README 缺少 AC1 录屏说明");
+  return "video=" + relVideo + " bytes=" + buf.length + " sha256_match=yes faststart=yes log_pass=yes";
+});
+
 check("layout.views", () => {
   for (const view of ["join", "summary", "success", "query"]) {
     must(html.includes('data-view="' + view + '"'), "缺少视图 " + view);

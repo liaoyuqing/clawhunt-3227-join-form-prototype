@@ -1,0 +1,39 @@
+# AC1 录屏实拍断言（机器可读；由 npm run record:ac1 生成）
+# 录屏内容：三步表单空表单各点一次「下一步」均被拦截停留，逐步正确填写后依次进入第二步、第三步、汇总确认页（未点击提交）。
+# 数据说明：全部为虚构演示数据；红色指针、点击水波纹与底部字幕为录制脚本在浏览器内注入的纯视觉叠层，不修改 app/ 业务代码。
+[AC1-REC] PASS open.default view=join current_step=1 panel_visible=1 alert_hidden=yes field_errors=0 blocked_steps=0 step_advances=0
+[AC1-REC] PASS step1.empty_next_blocked view=join current_step=1 panel_visible=1 alert_visible=yes alert_in_viewport=yes alert_title=无法进入下一步 alert_y=342px field_errors=6 fields=companyName,creditCode,foundedYear,industry,staffScale,business blocked_steps=1 step_advances=0
+[AC1-REC] PASS step1.filled_errors_cleared fields_filled=7 values_ok=yes business_counter=66/500 alert_hidden=yes field_errors=0 current_step=1 blocked_steps=1 step_advances=0
+[AC1-REC] PASS step1.next_advanced from_step=1 to_step=2 view=join panel_visible=2 panel1_hidden=yes panel3_hidden=yes alert_hidden=yes step1_done=yes step2_current=yes step_advances=1 blocked_steps=1
+[AC1-REC] PASS step2.empty_next_blocked view=join current_step=2 panel_visible=2 alert_visible=yes alert_in_viewport=yes alert_title=无法进入下一步 alert_y=342px field_errors=5 fields=memberType,spaceType,headcount,moveInMonth,resources blocked_steps=2 step_advances=1
+[AC1-REC] PASS step2.filled_errors_cleared memberType=成长 spaceType=独立办公室 headcount=24 moveInMonth=2027-03 resources=融资对接+客户渠道 alert_hidden=yes field_errors=0 current_step=2 blocked_steps=2 step_advances=1
+[AC1-REC] PASS step2.next_advanced from_step=2 to_step=3 view=join panel_visible=3 panel1_hidden=yes panel2_hidden=yes alert_hidden=yes step1_done=yes step2_done=yes step3_current=yes step_advances=2 blocked_steps=2
+[AC1-REC] PASS step3.empty_next_blocked view=join current_step=3 panel_visible=3 alert_visible=yes alert_in_viewport=yes alert_title=无法进入下一步 alert_y=342px field_errors=6 fields=contactName,contactTitle,phone,smsCode,license,privacy blocked_steps=3 step_advances=2
+[AC1-REC] PASS step3.code_countdown_started button_disabled=yes data_countdown=60 button_text=60 秒后重发 hint_ok=yes code_sends=1
+[AC1-REC] PASS step3.sms_code_typed digits=6 demo_code=246810 value_ok=yes
+[AC1-REC] PASS step3.license_uploaded state=is-done filename=license-yunlan-demo.pdf text_ok=yes upload_attempts=1 upload_failures=0
+[AC1-REC] PASS step3.filled_errors_cleared contactName=林岸 contactTitle=战略发展总监 phone=139****5678 sms=246810 license=is-done privacy_checked=yes countdown_running=yes alert_hidden=yes field_errors=0 current_step=3 blocked_steps=3 step_advances=2
+[AC1-REC] PASS step3.next_reached_summary view=summary join_hidden=yes summary_visible=yes from_step=3 alert_hidden=yes summary_sections=3 edit_buttons=3 edit_steps=1,2,3 summary_fields_checked=18 values_ok=yes submit_btn_enabled=yes submit_in_viewport=yes submit_attempts=0 step_advances=3 blocked_steps=3
+[AC1-REC] PASS runtime.clean page_errors=0 console_errors=0 requests=4 external_requests=0
+[AC1-REC] TIME +2.69s step1_empty_ready caption=第一步空表单，准备点击下一步
+[AC1-REC] TIME +3.75s step1_blocked alert_y=342px
+[AC1-REC] TIME +15.68s step1_filled caption=第一步填写完成
+[AC1-REC] TIME +17.30s step1_next_click
+[AC1-REC] TIME +18.42s step2_entered caption=已进入第二步，步骤条当前第 2 步
+[AC1-REC] TIME +21.38s step2_empty_click
+[AC1-REC] TIME +22.40s step2_blocked alert_y=342px
+[AC1-REC] TIME +31.04s step2_filled caption=第二步填写完成
+[AC1-REC] TIME +32.71s step2_next_click
+[AC1-REC] TIME +33.80s step3_entered caption=已进入第三步，步骤条当前第 3 步
+[AC1-REC] TIME +36.78s step3_empty_click
+[AC1-REC] TIME +37.83s step3_blocked alert_y=342px
+[AC1-REC] TIME +45.71s code_sent countdown=60s
+[AC1-REC] TIME +50.52s upload_done upload_state=is-done
+[AC1-REC] TIME +53.06s step3_filled caption=隐私协议已勾选
+[AC1-REC] TIME +54.82s step3_next_click
+[AC1-REC] TIME +55.97s summary_entered caption=进入汇总确认页
+[AC1-REC] TIME +60.19s record_end caption=录屏结论
+[AC1-REC] TIME +60.19s close_context
+[AC1-REC] VIDEO file=docs/recordings/ac1-step-validation.mp4 container=mp4 codec=h264 profile=High width=1440 height=1200 pix_fmt=yuv420p fps=25/1 duration_s=61.24 bytes=1704842 bit_rate=222709 faststart=yes encoder=libx264-presetslow-crf24 sha256=3d2b738c83b1c8b99fce21e92023919a78a56159e5799230aca43cefaf55f58e
+[AC1-REC] NOTE raw_webm_bytes=8896221 cached_in=.cache/recordings (gitignored, not committed)
+[AC1-REC] SUMMARY ALL PASS checks=14 blocked_steps=3 step_advances=3 summary_sections=3 video_bytes=1704842 duration_s=61.24
